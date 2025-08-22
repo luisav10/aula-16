@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StreamWave - Seu Entretenimento, sua Escolha</title>
+    <!-- Adiciona um favicon para a aba do navegador -->
+    <link rel="icon" type="image/png" href="https://placehold.co/32x32/781d77/ffffff?text=W">
+    <!-- Inclui a fonte Inter do Google Fonts para uma aparência moderna -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Inclui o Tailwind CSS para estilização rápida e responsiva -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Define a fonte padrão para o corpo do documento e o fundo */
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #E2E8F0; /* Cor do texto padrão */
+            overflow-x: hidden; /* Evita a barra de rolagem horizontal */
+            background: #111827; /* Fundo levemente escuro para contraste */
+        }
+        /* Efeito de gradiente para o cartão de seleção de plano */
+        .plan-card-selected {
+            border: 2px solid;
+            border-image: linear-gradient(to right, #781d77, #933790, #ae52aa) 1;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+            transform: scale(1.03);
+        }
+        /* Estilos para o slideshow de fundo */
+        .slideshow {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1; /* Mantém o slideshow no fundo */
+        }
+        .slideshow-image {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transition: opacity 2s ease-in-out;
+        }
+        .slideshow-image.active {
+            opacity: 0.3; /* Define uma opacidade para que o conteúdo seja legível */
+        }
+        /* Animação de fade-in para seções */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .fade-in.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* Animação de pulsação para o gradiente de texto */
+        @keyframes pulse-gradient {
+            0%, 100% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+        .pulse-gradient {
+            background-size: 200% 200%;
+            animation: pulse-gradient 5s ease infinite;
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen">
+
+    <!-- Slideshow de Imagens no Fundo -->
+    <div class="slideshow">
+        <img class="slideshow-image active" src="https://www.rbsdirect.com.br/filestore/2/1/2/0/6/3/5_a643119ceed392a/5360212_a41bbcd6dc26703.jpg?format=webp&w=1280" alt="Imagem de fundo 1">
+        <img class="slideshow-image" src="https://img.youtube.com/vi/rU-jAqHktSs/maxresdefault.jpg" alt="Imagem de fundo 2">
+        <img class="slideshow-image" src="https://www.guiamundomoderno.com.br/wp-content/uploads/2024/06/divertidamente-2-critica.jpg" alt="Imagem de fundo 3">
+        <img class="slideshow-image" src="https://m.media-amazon.com/images/S/pv-target-images/3b77ab278c961aa0a62929a8dad3f0d3eee2f1bfcd373488ea329596391676e1.jpg" alt="Imagem de fundo 4">
+    </div>
+
+    <!-- Header com navegação profissional -->
+    <!-- Ajustado o z-index para um valor maior (z-50) para garantir que fique sempre por cima -->
+    <header class="p-6 md:px-12 flex justify-between items-center z-50 sticky top-0 bg-gray-900 bg-opacity-80 backdrop-blur-sm">
+        <!-- Logo -->
+        <div class="text-3xl font-extrabold text-white">Stream<span class="text-purple-500">Wave</span></div>
+
+        <!-- Navegação (visível em telas maiores) -->
+        <nav class="hidden md:flex space-x-6">
+            <a href="#" class="text-gray-300 hover:text-white transition-colors duration-200">Filmes</a>
+            <a href="#" class="text-gray-300 hover:text-white transition-colors duration-200">Séries</a>
+            <a href="#" class="text-gray-300 hover:text-white transition-colors duration-200">Documentários</a>
+            <a href="#" class="text-gray-300 hover:text-white transition-colors duration-200">Planos</a>
+        </nav>
+
+        <!-- Botão de Ação -->
+        <a href="#" class="bg-purple-600 hover:bg-purple-700 text-white font-semibold py-2 px-6 rounded-full shadow-lg transition-colors duration-200">
+            Entrar
+        </a>
+    </header>
+
+    <!-- Seção principal com o título e subtítulo -->
+    <!-- Removido o z-index da main para evitar conflitos -->
+    <main class="flex-grow flex flex-col items-center justify-center p-4 md:p-8 text-center relative overflow-hidden">
+        <div class="z-10 relative">
+            <h1 class="text-5xl md:text-7xl font-extrabold leading-tight text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-purple-600 pulse-gradient">
+                Seu Cinema Particular
+            </h1>
+            <p class="mt-4 text-xl md:text-2xl font-light text-gray-300">
+                Filmes, séries e documentários ilimitados.
+            </p>
+        </div>
+    </main>
+    
+    <!-- Nova Seção: Motivos para Assinar -->
+    <!-- Removido o 'fade-in' para garantir visibilidade imediata e z-index para evitar conflitos -->
+    <section class="w-full py-12 md:py-20 relative z-10">
+        <!-- Div interna com o fundo e a largura ajustada -->
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center bg-gray-900 bg-opacity-80 backdrop-blur-sm rounded-3xl p-8 mb-16 shadow-2xl">
+            <h2 class="text-3xl md:text-4xl font-bold text-white mb-16">Por que escolher a StreamWave?</h2>
+            
+            <!-- Bloco 1: Conteúdo para todos -->
+            <div class="flex flex-col md:flex-row items-center justify-between mb-20">
+                <!-- Imagem/Ícone (esquerda) -->
+                <div class="md:w-1/2 flex justify-center items-center mb-6 md:mb-0 md:pr-8">
+                    <!-- Ícone de Filmes e Séries (melhorado) -->
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-48 h-48 md:w-64 md:h-64 text-purple-400" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M19 3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V5a2 2 0 00-2-2zM5 5h14v14H5zm14-1H5a1 1 0 00-1 1v14a1 1 0 001 1h14a1 1 0 001-1V5a1 1 0 00-1-1z" fill="#933790" />
+                        <path d="M10 12l5 3.5V8.5z" fill="#D8B4FE" />
+                    </svg>
+                </div>
+                <!-- Conteúdo de texto (direita) -->
+                <div class="md:w-1/2 text-left md:pl-8">
+                    <h4 class="text-3xl font-semibold text-white mb-4">Conteúdo para todos</h4>
+                    <p class="text-gray-300 text-lg">
+                        Uma vasta biblioteca de filmes e séries, de clássicos a lançamentos, para todos os gostos e idades. Nosso catálogo é atualizado semanalmente.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Bloco 2: Ultra Qualidade (alternado) -->
+            <div class="flex flex-col md:flex-row-reverse items-center justify-between mb-20">
+                <!-- Imagem/Ícone (direita) -->
+                <div class="md:w-1/2 flex justify-center items-center mb-6 md:mb-0 md:pl-8">
+                    <!-- Ícone de Qualidade (melhorado) -->
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-48 h-48 md:w-64 md:h-64 text-purple-400" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2a10 10 0 00-7.07 17.07A10 10 0 0012 22a10 10 0 007.07-2.93A10 10 0 0012 2zm0 18a8 8 0 110-16 8 8 0 010 16z" fill="#933790" />
+                        <path d="M12 6a6 6 0 00-6 6h1.5a4.5 4.5 0 014.5-4.5V6zM12 18a6 6 0 006-6h-1.5a4.5 4.5 0 01-4.5 4.5v1.5z" fill="#D8B4FE" />
+                        <path d="M16 12h-4V8h-2v4H8l4 4z" fill="#D8B4FE" />
+                    </svg>
+                </div>
+                <!-- Conteúdo de texto (esquerda) -->
+                <div class="md:w-1/2 text-left md:pr-8">
+                    <h4 class="text-3xl font-semibold text-white mb-4">Ultra Qualidade</h4>
+                    <p class="text-gray-300 text-lg">
+                        Assista em HD e 4K, com som imersivo, para uma experiência cinematográfica completa e incomparável.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Bloco 3: Suporte 24/7 -->
+            <div class="flex flex-col md:flex-row items-center justify-between">
+                <!-- Imagem/Ícone (esquerda) -->
+                <div class="md:w-1/2 flex justify-center items-center mb-6 md:mb-0 md:pr-8">
+                    <!-- Ícone de Suporte (melhorado) -->
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-48 h-48 md:w-64 md:h-64 text-purple-400" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" fill="#933790" />
+                        <path d="M12 14v-2c0-1.1.9-2 2-2h2V8h-2c-2.21 0-4 1.79-4 4v2H6v2h12v-2z" fill="#D8B4FE" />
+                    </svg>
+                </div>
+                <!-- Conteúdo de texto (direita) -->
+                <div class="md:w-1/2 text-left md:pl-8">
+                    <h4 class="text-3xl font-semibold text-white mb-4">Suporte 24/7</h4>
+                    <p class="text-gray-300 text-lg">
+                        Nossa equipe de suporte está sempre pronta para ajudar com qualquer dúvida ou problema, a qualquer momento do dia ou da noite.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção de planos de assinatura com layout profissional -->
+    <section class="w-full py-12 md:py-20 relative z-10 fade-in">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 bg-gray-900 bg-opacity-80 backdrop-blur-sm p-8 rounded-3xl shadow-2xl">
+            <h2 class="text-3xl md:text-4xl font-bold text-center text-white mb-10">Escolha o seu Plano</h2>
+            
+            <div id="plansContainer" class="flex flex-col md:flex-row justify-center items-center gap-6 lg:gap-8">
+                <!-- Cartão do Plano Básico -->
+                <div class="plan-card bg-[#852a83] p-8 rounded-2xl shadow-xl transition-all duration-300 ease-in-out transform hover:scale-105 cursor-pointer border-2 border-transparent w-full md:w-1/3" data-plan="basic">
+                    <h3 class="text-3xl font-bold text-center text-white mb-2">Básico</h3>
+                    <p class="text-gray-200 text-center text-sm">Qualidade Padrão</p>
+                    <ul class="mt-6 text-sm text-gray-100 space-y-3">
+                        <li class="flex items-center space-x-2">
+                            <svg class="w-5 h-5 text-gray-100" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                            </svg>
+                            <span>Acesso a filmes e séries em SD</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <svg class="w-5 h-5 text-gray-100" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                            </svg>
+                            <span>1 Tela Simultânea</span>
+                        </li>
+                        <li class="flex items-center space-x-2 opacity-50">
+                            <svg class="w-5 h-5 text-gray-100" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                            </svg>
+                            <span>Sem conteúdo exclusivo</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Cartão do Plano Premium -->
+                <div class="plan-card bg-[#933790] p-8 rounded-2xl shadow-xl transition-all duration-300 ease-in-out transform hover:scale-105 cursor-pointer border-2 border-transparent w-full md:w-1/3" data-plan="premium">
+                    <h3 class="text-3xl font-bold text-center text-white mb-2">Premium</h3>
+                    <p class="text-gray-200 text-center text-sm">Qualidade HD</p>
+                    <ul class="mt-6 text-sm text-gray-100 space-y-3">
+                        <li class="flex items-center space-x-2">
+                            <svg class="w-5 h-5 text-gray-100" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                            </svg>
+                            <span>Acesso a filmes e séries em HD</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <svg class="w-5 h-5 text-gray-100" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                            </svg>
+                            <span>2 Telas Simultâneas</span>
+                        </li>
+                        <li class="flex items-center space-x-2 opacity-50">
+                            <svg class="w-5 h-5 text-gray-100" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                            </svg>
+                            <span>Sem conteúdo exclusivo</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Cartão do Plano Gold -->
+                <div class="plan-card bg-[#a0459d] p-8 rounded-2xl shadow-xl transition-all duration-300 ease-in-out transform hover:scale-105 cursor-pointer border-2 border-transparent w-full md:w-1/3" data-plan="gold">
+                    <h3 class="text-3xl font-bold text-center text-white mb-2">Gold</h3>
+                    <p class="text-gray-200 text-center text-sm">Qualidade 4K Ultra HD</p>
+                    <ul class="mt-6 text-sm text-gray-100 space-y-3">
+                        <li class="flex items-center space-x-2">
+                            <svg class="w-5 h-5 text-gray-100" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                            </svg>
+                            <span>Acesso a filmes e séries em 4K</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <svg class="w-5 h-5 text-gray-100" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                            </svg>
+                            <span>4 Telas Simultâneas</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <svg class="w-5 h-5 text-gray-100" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                            </svg>
+                            <span>Conteúdo exclusivo</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Container para exibir o resultado -->
+            <div id="resultadoContainer" class="mt-12 bg-gray-800 p-8 rounded-2xl shadow-inner border border-gray-700 hidden transition-all duration-500 ease-in-out">
+                <h3 class="text-xl font-semibold mb-4 text-white">Benefícios do Plano Selecionado:</h3>
+                <p id="resultado" class="text-gray-300 text-lg"></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="text-center text-gray-400 text-sm py-4 z-20">
+        &copy; 2023 StreamWave. Todos os direitos reservados.
+    </footer>
+
+    <script>
+        // Seleciona os elementos do DOM
+        const planCards = document.querySelectorAll('.plan-card');
+        const resultadoContainer = document.getElementById('resultadoContainer');
+        const resultadoElement = document.getElementById('resultado');
+        const slideshowImages = document.querySelectorAll('.slideshow-image');
+        const sectionsToAnimate = document.querySelectorAll('.fade-in');
+
+        let currentImageIndex = 0;
+
+        // Função para mostrar a próxima imagem no slideshow
+        function nextImage() {
+            // Remove a classe 'active' da imagem atual
+            slideshowImages[currentImageIndex].classList.remove('active');
+            // Avança para a próxima imagem (ou volta para a primeira se for a última)
+            currentImageIndex = (currentImageIndex + 1) % slideshowImages.length;
+            // Adiciona a classe 'active' à nova imagem
+            slideshowImages[currentImageIndex].classList.add('active');
+        }
+
+        // Inicia o slideshow, mudando a imagem a cada 5 segundos
+        setInterval(nextImage, 5000);
+
+        // Adiciona um listener para cada cartão de plano
+        planCards.forEach(card => {
+            card.addEventListener('click', function() {
+                // Remove a classe de seleção de todos os cartões
+                planCards.forEach(c => c.classList.remove('plan-card-selected'));
+                
+                // Adiciona a classe de seleção ao cartão clicado
+                this.classList.add('plan-card-selected');
+
+                const assinatura = this.dataset.plan;
+                let mensagem = '';
+
+                // A lógica principal do switch...case
+                switch (assinatura) {
+                    case 'basic':
+                        mensagem = 'Acesso a filmes e séries em SD. Apenas 1 tela simultânea. Sem conteúdo exclusivo.';
+                        break;
+                    case 'premium':
+                        mensagem = 'Acesso a filmes e séries em HD. Assista em até 2 telas simultaneamente.';
+                        break;
+                    case 'gold':
+                        mensagem = 'O melhor plano! Desfrute de filmes e séries em 4K. Até 4 telas simultâneas e tenha acesso a conteúdo exclusivo.';
+                        break;
+                    default:
+                        mensagem = 'Selecione um plano para ver os benefícios.';
+                        break;
+                }
+
+                // Define o texto do resultado
+                resultadoElement.textContent = mensagem;
+                // Torna o container do resultado visível
+                resultadoContainer.classList.remove('hidden');
+                
+                // Rola suavemente para o contêiner de resultado
+                resultadoContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+
+        // Função para verificar se o elemento está visível na tela
+        function checkVisibility() {
+            sectionsToAnimate.forEach(section => {
+                const rect = section.getBoundingClientRect();
+                const isVisible = (
+                    rect.top >= 0 &&
+                    rect.left >= 0 &&
+                    rect.bottom <= (window.innerHeight || document.documentElement.clientHeight) &&
+                    rect.right <= (window.innerWidth || document.documentElement.clientWidth)
+                );
+
+                if (isVisible) {
+                    section.classList.add('is-visible');
+                } else {
+                    // Opcional: remover a classe para reanimar ao rolar para cima
+                    // section.classList.remove('is-visible');
+                }
+            });
+        }
+
+        // Adiciona o listener de rolagem e executa a verificação inicial
+        window.addEventListener('scroll', checkVisibility);
+        window.addEventListener('load', checkVisibility);
+        checkVisibility(); // Executa ao carregar para animar os elementos visíveis
+    </script>
+</body>
+</html>
